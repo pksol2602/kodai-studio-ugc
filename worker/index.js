@@ -6219,9 +6219,10 @@ function refine(fn, _params = {}) {
 function superRefine(fn, params) {
 	return /* @__PURE__ */ _superRefine(fn, params);
 }
-//#endregion
-//#region src/shared/contracts.ts
-var durationSchema = union([literal(10), literal(20)]);
+union([literal(10), literal(20)]);
+function isVideoDurationAvailable(duration) {
+	return duration === 10;
+}
 var scenePlanSchema = object({
 	sceneNumber: number().int().min(1).max(2),
 	hook: string().min(1).max(160),
@@ -6237,7 +6238,7 @@ var ugcPlanSchema = object({
 });
 var createProjectSchema = object({
 	title: string().trim().min(1).max(100),
-	duration: durationSchema,
+	duration: literal(10),
 	productDescription: string().trim().max(1200).default(""),
 	audience: string().trim().max(200).default("Pengguna Malaysia"),
 	tone: _enum([
@@ -7249,11 +7250,15 @@ projectRoutes.post("/:id/generate", async (c) => {
 		error: "Projek tidak ditemui.",
 		code: "NOT_FOUND"
 	}, 404);
+	if (!isVideoDurationAvailable(project.duration)) return c.json({
+		error: "Video 20 saat belum tersedia.",
+		code: "DURATION_NOT_AVAILABLE"
+	}, 409);
 	if (project.status !== "draft" || !project.product_object_key) return c.json({
 		error: "Sila lengkapkan gambar produk dahulu.",
 		code: "PROJECT_NOT_READY"
 	}, 409);
-	const totalCredits = Number(project.duration === 20 ? c.env.VIDEO_CREDIT_20S : c.env.VIDEO_CREDIT_10S);
+	const totalCredits = Number(c.env.VIDEO_CREDIT_10S);
 	try {
 		await reserveCredits(c.env, {
 			userId: user.id,
@@ -7322,7 +7327,7 @@ projectRoutes.post("/:id/generate", async (c) => {
 			scenes: plan.scenes.length
 		} }, 202);
 	} catch {
-		const refundable = totalCredits - submitted * (totalCredits / (project.duration === 20 ? 2 : 1));
+		const refundable = totalCredits - submitted * totalCredits;
 		if (refundable > 0) await refundCredits(c.env, {
 			userId: user.id,
 			amount: refundable,
