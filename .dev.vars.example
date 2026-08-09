@@ -1,0 +1,2 @@
+# Wajib. Gunakan 32 byte Base64URL. Jangan kongsi nilai sebenar.
+CONFIG_ENCRYPTION_KEY="replace-with-a-private-32-byte-base64url-key"

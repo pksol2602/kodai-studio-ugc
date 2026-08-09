@@ -1,0 +1,26 @@
+{
+  "name": "studio-ugc-cloudflare-installer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "One-time Cloudflare installer for the licensed Studio UGC whitelabel application.",
+  "scripts": {
+    "deploy": "npm run db:migrate && wrangler deploy",
+    "db:migrate": "wrangler d1 migrations apply DB --remote"
+  },
+  "devDependencies": {
+    "wrangler": "^4.120.0"
+  },
+  "cloudflare": {
+    "bindings": {
+      "CONFIG_ENCRYPTION_KEY": {
+        "description": "Rahsia pemasangan. Jana 32 byte Base64URL dengan: `openssl rand -base64 32 | tr '+/' '-_' | tr -d '='`. Simpan nilai ini dan jangan kongsikan."
+      },
+      "DB": {
+        "description": "Database private untuk akaun, kredit, projek dan tetapan studio. Cloudflare akan menciptanya secara automatik."
+      },
+      "MEDIA": {
+        "description": "Storan private untuk gambar produk dan video siap. Cloudflare akan menciptanya secara automatik."
+      }
+    }
+  }
+}

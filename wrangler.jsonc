@@ -1,0 +1,40 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "studio-ugc",
+  "main": "worker/index.js",
+  "no_bundle": true,
+  "workers_dev": true,
+  "preview_urls": false,
+  "compatibility_date": "2026-08-08",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "client",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "observability": { "enabled": true },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "MEDIA"
+    }
+  ],
+  "triggers": {
+    "crons": ["*/10 * * * *"]
+  },
+  "vars": {
+    "APP_NAME": "Studio UGC",
+    "MARKAS_API_URL": "https://markas.kodai.my",
+    "MEDIA_URL_TTL_SECONDS": "1800",
+    "VIDEO_CREDIT_10S": "100",
+    "VIDEO_CREDIT_20S": "200"
+  },
+  "secrets": {
+    "required": ["CONFIG_ENCRYPTION_KEY"]
+  }
+}
