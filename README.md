@@ -13,6 +13,14 @@ Template pemasangan rasmi untuk pembeli lesen Studio UGC whitelabel.
 
 Panduan penuh: [mula.kodai.my](https://mula.kodai.my)
 
+## Produk semasa
+
+- Satu output: video UGC 10 saat, menegak 9:16 dan maksimum 1080p.
+- Gambar produk wajib; gambar talent opsyenal.
+- 100 kredit pengguna = satu video yang berjaya. Kredit dipulangkan secara automatik jika generation gagal.
+- Harga launch yang disyorkan ialah RM6 bagi satu video. Pentadbir boleh mengubah pakej dan harga sendiri.
+- Video 20 saat, video reference, 4K dan Connection Key yang diurus KodAI masih dalam roadmap dan belum boleh dijual sebagai ciri aktif.
+
 ## Keselamatan
 
 - Repo ini hanya mengandungi bundle deployment; tiada API key vendor atau data production.

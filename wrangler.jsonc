@@ -31,8 +31,7 @@
     "APP_NAME": "Studio UGC",
     "MARKAS_API_URL": "https://markas.kodai.my",
     "MEDIA_URL_TTL_SECONDS": "1800",
-    "VIDEO_CREDIT_10S": "100",
-    "VIDEO_CREDIT_20S": "200"
+    "VIDEO_CREDIT_10S": "100"
   },
   "secrets": {
     "required": ["CONFIG_ENCRYPTION_KEY"]
