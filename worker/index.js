@@ -6960,6 +6960,7 @@ async function createVideoTask(input) {
 			input: {
 				prompt: input.prompt,
 				image_urls: imageUrls,
+				aspect_ratio: "9:16",
 				duration: "10"
 			}
 		})
